@@ -1,0 +1,73 @@
+direction: down
+
+title: |md
+  # Decision Flowchart: Automated CI/CD Pipeline
+| {
+  near: top-center
+}
+
+classes: {
+  terminal: {
+    shape: oval
+    style: {
+      fill: "#e8f5e9"
+      stroke: "#2e7d32"
+      font-color: "#2e7d32"
+    }
+  }
+  action: {
+    shape: rectangle
+    style: {
+      fill: "#e3f2fd"
+      stroke: "#1565c0"
+      border-radius: 8
+    }
+  }
+  decision: {
+    shape: diamond
+    style: {
+      fill: "#fff3e0"
+      stroke: "#e65100"
+      font-color: "#e65100"
+    }
+  }
+  failure: {
+    shape: rectangle
+    style: {
+      fill: "#ffebee"
+      stroke: "#c62828"
+      font-color: "#c62828"
+      border-radius: 8
+    }
+  }
+}
+
+start: "PR Created / Push" { class: terminal }
+build: "Run Build & Lint" { class: action }
+build_ok: "Build Passed?" { class: decision }
+
+tests: "Run Unit & Integration Tests" { class: action }
+tests_ok: "Tests Passed?" { class: decision }
+
+coverage: "SonarQube Quality Gate" { class: action }
+gate_ok: "Gate Passed?" { class: decision }
+
+deploy: "Deploy to Staging" { class: action }
+success: "Ready for Production" { class: terminal }
+
+notify_fail: "Notify Dev via Slack / Block Merge" { class: failure }
+
+start -> build
+build -> build_ok
+build_ok -> tests: "Yes" { style.stroke: green }
+build_ok -> notify_fail: "No" { style.stroke: red }
+
+tests -> tests_ok
+tests_ok -> coverage: "Yes" { style.stroke: green }
+tests_ok -> notify_fail: "No" { style.stroke: red }
+
+coverage -> gate_ok
+gate_ok -> deploy: "Yes" { style.stroke: green }
+gate_ok -> notify_fail: "No" { style.stroke: red }
+
+deploy -> success
