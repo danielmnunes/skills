@@ -1,8 +1,8 @@
 # d2-generate-diagram
 
-[![skills.sh](https://skills.sh/b/danielmnunes/d2-generate-diagram)](https://skills.sh/danielmnunes/d2-generate-diagram)
-[![CI](https://github.com/danielmnunes/d2-generate-diagram/actions/workflows/ci.yml/badge.svg)](https://github.com/danielmnunes/d2-generate-diagram/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![skills.sh](https://skills.sh/b/danielmnunes/skills)](https://skills.sh/danielmnunes/skills)
+[![CI](https://github.com/danielmnunes/skills/actions/workflows/ci.yml/badge.svg)](https://github.com/danielmnunes/skills/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](../../LICENSE)
 
 Agent skill for designing and compiling publication-quality [D2](https://d2lang.com) diagrams: system architecture, microservices, sequence flows, ERDs, decision trees, and state machines.
 
@@ -11,7 +11,7 @@ The skill teaches an agent the D2 CLI, layout engines, themes, and the failure m
 ## Install
 
 ```bash
-npx skills add danielmnunes/d2-generate-diagram
+npx skills add danielmnunes/skills
 ```
 
 That installs the skill for the agents detected on your machine (Cursor, Claude Code, Codex, Gemini CLI, and others supported by the [skills CLI](https://github.com/vercel-labs/skills)).
@@ -19,7 +19,7 @@ That installs the skill for the agents detected on your machine (Cursor, Claude 
 Install only this skill from a clone:
 
 ```bash
-npx skills add danielmnunes/d2-generate-diagram --skill d2-generate-diagram
+npx skills add danielmnunes/skills --skill d2-generate-diagram
 ```
 
 ## Try it
@@ -93,8 +93,8 @@ bash scripts/render-examples.sh
 └── scripts/render-examples.sh       # compile every example
 ```
 
-`SKILL.md` follows the [Agent Skills specification](https://agentskills.io/specification). The directory name matches the skill name (`d2-generate-diagram`), which is what the skills CLI and [skills.sh](https://skills.sh/danielmnunes/d2-generate-diagram/d2-generate-diagram) expect.
+`SKILL.md` follows the [Agent Skills specification](https://agentskills.io/specification). The directory name matches the skill name (`d2-generate-diagram`), which is what the skills CLI and [skills.sh](https://skills.sh/danielmnunes/skills/d2-generate-diagram) expect.
 
 ## License
 
-[MIT](LICENSE)
+[MIT](../../LICENSE)
