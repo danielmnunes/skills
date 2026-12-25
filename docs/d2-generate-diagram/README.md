@@ -36,8 +36,8 @@ After installing, ask your agent things like:
 - A default compile command: `d2 -l tala -t 4 diagram.d2 diagram.svg` (and a 2× PNG).
 - Layout choice: TALA for architectures, ELK for strict hierarchies, Dagre for small flows.
 - Reusable style classes and semantic shapes (`queue`, `cylinder`, `person`, `diamond`, `sql_table`).
-- Worked sources in [`examples/`](examples/) for architecture, sequence, ERD, and decision flows.
-- A longer flag and troubleshooting guide in [`references/cli-and-layouts.md`](references/cli-and-layouts.md).
+- Worked sources in [`examples/`](../../skills/d2-generate-diagram/examples/) for architecture, sequence, ERD, and decision flows.
+- A longer flag and troubleshooting guide in [`references/cli-and-layouts.md`](../../skills/d2-generate-diagram/references/cli-and-layouts.md).
 
 ## Requirements
 
@@ -50,47 +50,50 @@ d2 version
 
 ## Examples
 
-Sources live in [`examples/`](examples/). Previews below were rendered with `d2 -l tala -t 4`.
+Sources live in [`examples/`](../../skills/d2-generate-diagram/examples/). Previews below were rendered with `d2 -l tala -t 4`.
 
 ### Event-driven microservices
 
-[`examples/microservices-pubsub.d2`](examples/microservices-pubsub.d2)
+[`examples/microservices-pubsub.d2`](../../skills/d2-generate-diagram/examples/microservices-pubsub.d2)
 
-<img src="assets/previews/microservices-pubsub.png" alt="Event-driven microservices with Cloud Pub/Sub, a dead-letter queue, and PostgreSQL" width="920">
+<img src="previews/microservices-pubsub.png" alt="Event-driven microservices with Cloud Pub/Sub, a dead-letter queue, and PostgreSQL" width="920">
 
 ### Sequence flow
 
-[`examples/sequence-flow.d2`](examples/sequence-flow.d2)
+[`examples/sequence-flow.d2`](../../skills/d2-generate-diagram/examples/sequence-flow.d2)
 
-<img src="assets/previews/sequence-flow.png" alt="Authentication sequence from browser through API gateway, auth service, and Redis" width="640">
+<img src="previews/sequence-flow.png" alt="Authentication sequence from browser through API gateway, auth service, and Redis" width="640">
 
 ### Entity relationship diagram
 
-[`examples/database-erd.d2`](examples/database-erd.d2)
+[`examples/database-erd.d2`](../../skills/d2-generate-diagram/examples/database-erd.d2)
 
-<img src="assets/previews/database-erd.png" alt="E-commerce ERD with users, orders, order items, and products" width="920">
+<img src="previews/database-erd.png" alt="E-commerce ERD with users, orders, order items, and products" width="920">
 
 ### Decision tree
 
-[`examples/decision-tree.d2`](examples/decision-tree.d2)
+[`examples/decision-tree.d2`](../../skills/d2-generate-diagram/examples/decision-tree.d2)
 
-<img src="assets/previews/decision-tree.png" alt="CI/CD decision flowchart from pull request to staging" width="640">
+<img src="previews/decision-tree.png" alt="CI/CD decision flowchart from pull request to staging" width="640">
 
 Regenerate the previews after editing an example:
 
 ```bash
-bash scripts/render-examples.sh
+bash skills/d2-generate-diagram/scripts/render-examples.sh
 ```
 
 ## Repository layout
 
 ```
-.
+skills/d2-generate-diagram/          # what gets installed
 ├── SKILL.md                         # instructions the agent loads
 ├── references/cli-and-layouts.md    # flags, engines, icons, errors
 ├── examples/                        # .d2 sources
-├── assets/previews/                 # rendered SVG and PNG
 └── scripts/render-examples.sh       # compile every example
+docs/d2-generate-diagram/            # documentation, not installed
+├── README.md
+├── CHANGELOG.md
+└── previews/                        # rendered SVG and PNG
 ```
 
 `SKILL.md` follows the [Agent Skills specification](https://agentskills.io/specification). The directory name matches the skill name (`d2-generate-diagram`), which is what the skills CLI and [skills.sh](https://skills.sh/danielmnunes/skills/d2-generate-diagram) expect.

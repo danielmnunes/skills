@@ -24,7 +24,7 @@ npx skills add danielmnunes/skills --skill strava
 
 | Skill | O que faz | Requisitos |
 | --- | --- | --- |
-| [d2-generate-diagram](skills/d2-generate-diagram/) | Cria e compila diagramas D2 (arquitetura, sequência, ERD, decisão) | [CLI `d2`](https://d2lang.com/tour/install/) |
+| [d2-generate-diagram](skills/d2-generate-diagram/) ([exemplos](docs/d2-generate-diagram/README.md)) | Cria e compila diagramas D2 (arquitetura, sequência, ERD, decisão) | [CLI `d2`](https://d2lang.com/tour/install/) |
 | [remnote-concept-descriptor](skills/remnote-concept-descriptor/) | Estrutura um tema em Concepts e Descriptors | nenhum |
 | [remnote-flashcard-designer](skills/remnote-flashcard-designer/) | Cria flashcards para o RemNote | nenhum |
 | [remnote-flashcard-reviewer](skills/remnote-flashcard-reviewer/) | Revisa cards e decks | nenhum |

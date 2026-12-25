@@ -1,9 +1,18 @@
 #!/usr/bin/env bash
-# Compile every example in examples/ to SVG and PNG under assets/previews/.
+# Compile every example in examples/ to SVG and PNG.
+# Usage: render-examples.sh [output-dir]
+# Default output: docs/d2-generate-diagram/previews in the source repository, ./previews elsewhere.
 set -euo pipefail
 
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-out="$root/assets/previews"
+docs="$root/../../docs/d2-generate-diagram"
+if [[ -n "${1:-}" ]]; then
+  out="$1"
+elif [[ -d "$docs" ]]; then
+  out="$docs/previews"
+else
+  out="$PWD/previews"
+fi
 mkdir -p "$out"
 
 if ! command -v d2 >/dev/null 2>&1; then
@@ -25,4 +34,4 @@ for src in "${files[@]}"; do
   d2 --scale 2 -l tala -t 4 "$src" "$out/$name.png"
 done
 
-echo "Wrote previews to assets/previews/"
+echo "Wrote previews to $out"
