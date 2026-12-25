@@ -1,0 +1,152 @@
+direction: right
+
+title: |md
+  # Cloud Architecture: Event-Driven Microservices with GCP Pub/Sub
+| {
+  near: top-center
+}
+
+classes: {
+  service_box: {
+    style: {
+      fill: "#f1f8e9"
+      stroke: "#2e7d32"
+      stroke-width: 2
+      border-radius: 12
+      font-color: "#1b5e20"
+      shadow: true
+    }
+  }
+  internal_comp: {
+    shape: rectangle
+    style: {
+      fill: "#ffffff"
+      stroke: "#43a047"
+      stroke-width: 1
+      border-radius: 8
+      font-color: "#1b5e20"
+    }
+  }
+  gcp_boundary: {
+    style: {
+      fill: "#e8f0fe"
+      stroke: "#1a73e8"
+      stroke-width: 2
+      border-radius: 14
+      font-color: "#174ea6"
+      shadow: true
+    }
+  }
+  topic_node: {
+    shape: queue
+    style: {
+      fill: "#1a73e8"
+      stroke: "#1557b0"
+      stroke-width: 2
+      font-color: "#ffffff"
+      shadow: true
+    }
+  }
+  sub_node: {
+    shape: queue
+    style: {
+      fill: "#34a853"
+      stroke: "#188038"
+      stroke-width: 2
+      font-color: "#ffffff"
+      shadow: true
+    }
+  }
+  dlq_node: {
+    shape: queue
+    style: {
+      fill: "#ea4335"
+      stroke: "#c5221f"
+      stroke-width: 2
+      font-color: "#ffffff"
+      shadow: true
+    }
+  }
+  storage_node: {
+    shape: cylinder
+    style: {
+      fill: "#ffffff"
+      stroke: "#5f6368"
+      border-radius: 6
+    }
+  }
+  client_node: {
+    shape: person
+    style: {
+      fill: "#f8f9fa"
+      stroke: "#5f6368"
+    }
+  }
+}
+
+client: "API Client / UI" {
+  class: client_node
+}
+
+producer: "Order Service (Producer)" {
+  class: service_box
+  direction: down
+
+  controller: "OrderController\n(REST API)" { class: internal_comp }
+  service: "OrderService\n(Business Logic)" { class: internal_comp }
+  template: "PubSubTemplate\n(Cloud GCP SDK)" { class: internal_comp }
+
+  controller -> service: "1. Create Order"
+  service -> template: "2. Publish Event"
+}
+
+gcp: "Google Cloud Platform" {
+  class: gcp_boundary
+
+  pubsub: "Cloud Pub/Sub" {
+    direction: down
+
+    topic: "Topic: 'orders.v1'\n(Event Buffer)" { class: topic_node }
+    sub: "Subscription: 'orders.v1.process'\n(Streaming Pull)" { class: sub_node }
+    dlq: "Dead Letter: 'orders.v1.dlq'\n(Retry Limit: 5)" { class: dlq_node }
+
+    topic -> sub: "Broadcast" {
+      style.stroke: "#1a73e8"
+      style.stroke-width: 2
+    }
+    sub -> dlq: "Failure after 5 attempts" {
+      style.stroke: "#ea4335"
+      style.stroke-dash: 4
+    }
+  }
+}
+
+consumer: "Fulfillment Service (Consumer)" {
+  class: service_box
+  direction: down
+
+  adapter: "Inbound Channel Adapter\n(Message Listener)" { class: internal_comp }
+  handler: "FulfillmentHandler\n(Processor)" { class: internal_comp }
+  db: "Order Database\n(PostgreSQL)" { class: storage_node }
+
+  adapter -> handler: "4. Deserialize & Invoke"
+  handler -> db: "5. Persist Status"
+}
+
+client -> producer.controller: "POST /api/v1/orders"
+producer.template -> gcp.pubsub.topic: "3. Publish Message" {
+  style.stroke: "#1a73e8"
+  style.stroke-width: 2
+  style.animated: true
+}
+
+gcp.pubsub.sub -> consumer.adapter: "Push/Pull Message" {
+  style.stroke: "#34a853"
+  style.stroke-width: 2
+  style.animated: true
+}
+
+consumer.adapter -> gcp.pubsub.sub: "ACK / NACK" {
+  style.stroke: "#188038"
+  style.stroke-dash: 4
+}

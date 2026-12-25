@@ -1,0 +1,46 @@
+direction: right
+
+title: |md
+  # Entity Relationship Diagram (ERD): E-Commerce Schema
+| {
+  near: top-center
+}
+
+users: {
+  shape: sql_table
+  id: "bigint" {constraint: primary_key}
+  email: "varchar(255)" {constraint: unique}
+  password_hash: "varchar(255)"
+  created_at: "timestamp with time zone"
+}
+
+orders: {
+  shape: sql_table
+  id: "bigint" {constraint: primary_key}
+  user_id: "bigint" {constraint: foreign_key}
+  status: "varchar(32)"
+  total_amount: "numeric(12,2)"
+  created_at: "timestamp with time zone"
+}
+
+order_items: {
+  shape: sql_table
+  id: "bigint" {constraint: primary_key}
+  order_id: "bigint" {constraint: foreign_key}
+  product_id: "bigint" {constraint: foreign_key}
+  quantity: "int"
+  unit_price: "numeric(10,2)"
+}
+
+products: {
+  shape: sql_table
+  id: "bigint" {constraint: primary_key}
+  sku: "varchar(64)" {constraint: unique}
+  name: "varchar(255)"
+  stock_quantity: "int"
+  price: "numeric(10,2)"
+}
+
+users.id <-> orders.user_id: "1:N"
+orders.id <-> order_items.order_id: "1:N"
+products.id <-> order_items.product_id: "1:N"

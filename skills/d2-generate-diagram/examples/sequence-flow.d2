@@ -1,0 +1,50 @@
+direction: right
+
+title: |md
+  # Sequence Flow: User Authentication & Token Issuance
+| {
+  near: top-center
+}
+
+classes: {
+  actor: {
+    shape: person
+    style.fill: "#f8f9fa"
+  }
+  gateway: {
+    shape: rectangle
+    style: {
+      fill: "#e3f2fd"
+      stroke: "#1565c0"
+      border-radius: 8
+    }
+  }
+  auth_svc: {
+    shape: rectangle
+    style: {
+      fill: "#e8f5e9"
+      stroke: "#2e7d32"
+      border-radius: 8
+    }
+  }
+  cache: {
+    shape: cylinder
+    style: {
+      fill: "#fff3e0"
+      stroke: "#e65100"
+    }
+  }
+}
+
+user: "User / Browser" { class: actor }
+api_gw: "API Gateway" { class: gateway }
+auth: "Auth Service" { class: auth_svc }
+redis: "Redis Cache" { class: cache }
+
+user -> api_gw: "1. POST /login\n{email, password}"
+api_gw -> auth: "2. Forward Credentials"
+auth -> redis: "3. Check Token Blacklist / Rate Limit"
+redis -> auth: "4. Status OK"
+auth -> auth: "5. Validate Hash & Sign JWT"
+auth -> api_gw: "6. Return Access & Refresh Tokens"
+api_gw -> user: "7. Set HTTP-Only Cookie + JSON Body"
